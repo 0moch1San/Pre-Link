@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTubeをこのページで見る</title>
+<style>
+  :root{color-scheme:light dark}
+  body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:40px 20px;line-height:1.8}
+  h1{font-size:1.5rem}
+  form{display:flex;gap:8px;flex-wrap:wrap}
+  input{flex:1 1 240px;padding:10px;font-size:16px}
+  button{padding:10px 20px;font-size:16px;cursor:pointer}
+  #msg{min-height:1.8em}
+</style>
+</head>
+<body>
+  <h1>YouTubeをこのページで見る</h1>
+  <form id="form">
+    <input id="url" aria-label="YouTubeのURL" placeholder="YouTubeのURLを貼り付け">
+    <button>再生する</button>
+  </form>
+  <p id="msg" role="status"></p>
+
+  <p>下のリンクを押しても、このページ内で再生されます。</p>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">サンプル動画1</a></li>
+    <li><a href="https://youtu.be/jNQXAC9IVRw">サンプル動画2(短縮URL)</a></li>
+  </ul>
+
+  <script src="youtube-embed.js"></script>
+  <script>
+    document.getElementById("form").addEventListener("submit", e => {
+      e.preventDefault();
+      const ok = YTPlayer.open(document.getElementById("url").value.trim());
+      document.getElementById("msg").textContent =
+        ok ? "" : "動画のURLを読み取れませんでした。https:// から始まる動画のURLを貼ってください。";
+    });
+  </script>
+</body>
+</html>
